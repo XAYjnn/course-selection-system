@@ -51,14 +51,9 @@ java -cp ../out com.course.Main
 
 或者在 IDEA 里把 `src` 标记为源码根目录，运行 `Main`。
 
-首次运行会在当前目录生成 `courses.txt` 和 `students.txt`。
-
 ## 数据格式
 
 courses.txt 每行：`课程编号,名称,学分,上课时间,容量,已选人数`
 
 students.txt 每行：`学号,课程编号1,课程编号2...`
 
-## 注意
-
-加载数据后会用学生选课记录重新统计每门课的已选人数，避免两个文件内容对不上。
