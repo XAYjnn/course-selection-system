@@ -1,7 +1,7 @@
 package com.course.model;
 
 public class Schedule {
-    private static final String[] DAY_NAMES = {"周一", "周二", "周三", "周四", "周五", "周六", "周日"};
+    private static final String[] DAY = {"周一", "周二", "周三", "周四", "周五", "周六", "周日"};
 
     private final int day;
     private final int startPeriod;
@@ -13,14 +13,15 @@ public class Schedule {
         this.endPeriod = endPeriod;
     }
 
+    //转换字符串
     public static Schedule parse(String text) {
         if (text == null) {
             throw new IllegalArgumentException("上课时间不能为空");
         }
         String trimmed = text.trim();
         int day = -1;
-        for (int i = 0; i < DAY_NAMES.length; i++) {
-            if (trimmed.startsWith(DAY_NAMES[i])) {
+        for (int i = 0; i < DAY.length; i++) {
+            if (trimmed.startsWith(DAY[i])) {
                 day = i + 1;
                 break;
             }
@@ -39,6 +40,8 @@ public class Schedule {
         return new Schedule(day, start, end);
     }
 
+
+    //时间冲突
     public boolean conflictsWith(Schedule other) {
         if (this.day != other.day) {
             return false;
@@ -46,6 +49,8 @@ public class Schedule {
         return this.startPeriod <= other.endPeriod && other.startPeriod <= this.endPeriod;
     }
 
+
+    //get
     public int getDay() {
         return day;
     }
@@ -59,7 +64,7 @@ public class Schedule {
     }
 
     public String getDayName() {
-        return DAY_NAMES[day - 1];
+        return DAY[day - 1];
     }
 
     @Override

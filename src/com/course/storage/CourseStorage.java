@@ -20,20 +20,26 @@ public class CourseStorage {
     private static final String COURSE_FILE = "courses.txt";
     private static final String STUDENT_FILE = "students.txt";
 
+
+    //读课文件
     public List<Course> loadCourses() throws IOException {
         File file = new File(COURSE_FILE);
         if (!file.exists()) {
             return presetCourses();
         }
+
+
         List<Course> courses = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(
-                new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
+
             String line;
             while ((line = reader.readLine()) != null) {
                 line = line.trim();
                 if (line.isEmpty()) {
                     continue;
                 }
+
+                //拆分，
                 String[] parts = line.split(",");
                 if (parts.length < 6) {
                     throw new IOException("课程记录格式错误：" + line);
@@ -56,9 +62,10 @@ public class CourseStorage {
         return courses;
     }
 
+
+    //写课文件
     public void saveCourses(List<Course> courses) throws IOException {
-        try (BufferedWriter writer = new BufferedWriter(
-                new OutputStreamWriter(new FileOutputStream(COURSE_FILE), StandardCharsets.UTF_8))) {
+        try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(COURSE_FILE), StandardCharsets.UTF_8))) {
             for (Course course : courses) {
                 writer.write(course.getId() + "," + course.getName() + ","
                         + course.getCredits() + "," + course.getSchedule() + ","
@@ -68,11 +75,15 @@ public class CourseStorage {
         }
     }
 
+
+//读学生
     public List<Student> loadStudents() throws IOException {
         File file = new File(STUDENT_FILE);
         if (!file.exists()) {
             return presetStudents();
         }
+
+
         List<Student> students = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
@@ -86,21 +97,24 @@ public class CourseStorage {
                 Student student = new Student(parts[0].trim());
                 for (int i = 1; i < parts.length; i++) {
                     if (!parts[i].trim().isEmpty()) {
-                        student.addCourse(parts[i].trim());
+                        student.addCourse(parts[i].trim().toUpperCase());
                     }
                 }
                 students.add(student);
             }
         }
+
+
         if (students.isEmpty()) {
             return presetStudents();
         }
         return students;
     }
 
+
+    //写学生
     public void saveStudents(List<Student> students) throws IOException {
-        try (BufferedWriter writer = new BufferedWriter(
-                new OutputStreamWriter(new FileOutputStream(STUDENT_FILE), StandardCharsets.UTF_8))) {
+        try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(STUDENT_FILE), StandardCharsets.UTF_8))) {
             for (Student student : students) {
                 StringBuilder builder = new StringBuilder(student.getId());
                 for (String courseId : student.getCourseIds()) {
@@ -112,6 +126,8 @@ public class CourseStorage {
         }
     }
 
+
+    //预存课表
     public List<Course> presetCourses() {
         List<Course> list = new ArrayList<>();
         list.add(new Course("C001", "高等数学", 4.0, Schedule.parse("周一第1-2节"), 60, 0));
@@ -137,6 +153,8 @@ public class CourseStorage {
         return list;
     }
 
+
+    //预存学生
     public List<Student> presetStudents() {
         List<Student> list = new ArrayList<>();
         for (int i = 2024001; i <= 2024050; i++) {

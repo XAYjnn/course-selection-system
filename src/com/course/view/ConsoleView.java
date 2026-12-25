@@ -11,7 +11,7 @@ public class ConsoleView {
     }
 
     public void showCourses(List<Course> courses) {
-        line(String.format("%-5s %-12s %-4s %-12s %s", "编号", "名称", "学分", "上课时间", "已选/容量"));
+        line("编号  名称  学分  上课时间  已选/容量");
         for (Course course : courses) {
             line(course.toString());
         }

@@ -49,7 +49,7 @@ public class CourseService {
 
     public Course findCourse(String courseId) {
         for (Course course : courses) {
-            if (course.getId().equalsIgnoreCase(courseId)) {
+            if (course.getId().equals(courseId.trim().toUpperCase())) {
                 return course;
             }
         }

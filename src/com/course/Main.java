@@ -20,6 +20,8 @@ public class Main {
 
         List<Course> courses;
         List<Student> students;
+
+        //读数据
         try {
             courses = storage.loadCourses();
             students = storage.loadStudents();
@@ -30,15 +32,21 @@ public class Main {
             students = storage.presetStudents();
         }
 
+
+
         CourseService service = new CourseService(courses, students);
         view.line("==== 学生选课系统 ====");
 
+
+        //登录
         boolean running = true;
         while (running) {
             String studentId = input.readLineOrEmpty("请输入学号（直接回车退出）：");
             if (studentId.isEmpty()) {
                 break;
             }
+
+            //学号
             Student student = service.login(studentId);
             if (student == null) {
                 view.line("学号不存在，请重新输入");
@@ -46,6 +54,8 @@ public class Main {
             }
             view.line("欢迎，" + student.getId());
 
+
+            //菜单
             boolean loggedIn = true;
             while (loggedIn) {
                 view.line("1. 浏览课程  2. 选课  3. 退课  4. 个人课表  5. 退出登录");

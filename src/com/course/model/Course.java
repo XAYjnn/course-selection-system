@@ -61,7 +61,7 @@ public class Course {
 
     @Override
     public String toString() {
-        return String.format("%-5s %-12s %.1f  %-12s %2d/%2d",
-                id, name, credits, schedule, enrolled, capacity);
+        return id + "  " + name + "  " + credits + "学分  "
+                + schedule + "  " + enrolled + "/" + capacity;
     }
 }
